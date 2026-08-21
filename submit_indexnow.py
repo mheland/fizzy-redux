@@ -9,10 +9,12 @@ which does the same thing for a static Astro build — this version works
 against a live Ghost site instead, pulling the URL list from Ghost's own
 sitemap rather than a local dist/ folder.
 
-The IndexNow key file must already be reachable at a URL on the same host as
-SITE_URL (subfolders are fine, it doesn't need to be at the domain root) for
-submissions to actually verify. See assets/built/<key>.txt in this theme,
-served by Ghost at https://magnushelander.se/assets/built/<key>.txt.
+A key file hosted in a subfolder can only validate URLs under that same
+subfolder (see indexnow.org/documentation), so the key must live at the
+theme root, not under assets/. Ghost serves non-.hbs files sitting in the
+active theme's root directory directly (confirmed via ddd.txt), so
+<key>.txt here ends up reachable at https://magnushelander.se/<key>.txt,
+which covers the whole site.
 
 Usage:
     python3 submit_indexnow.py                # submit every URL in the sitemap
@@ -28,7 +30,7 @@ from xml.etree import ElementTree
 import requests
 
 SITE_URL = "https://magnushelander.se"
-KEY_DIR = Path(__file__).parent / "assets" / "built"
+KEY_DIR = Path(__file__).parent
 SITEMAPS = ["sitemap-pages.xml", "sitemap-posts.xml"]
 
 SITEMAP_NS = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
@@ -63,7 +65,7 @@ def submit(urls: List[str], key: str) -> bool:
     payload = {
         "host": SITE_URL.replace("https://", "").replace("http://", ""),
         "key": key,
-        "keyLocation": f"{SITE_URL}/assets/built/{key}.txt",
+        "keyLocation": f"{SITE_URL}/{key}.txt",
         "urlList": urls,
     }
 
@@ -100,7 +102,7 @@ def main():
         sys.exit(1)
 
     print(f"Using IndexNow key: {key}")
-    print(f"Key location: {SITE_URL}/assets/built/{key}.txt\n")
+    print(f"Key location: {SITE_URL}/{key}.txt\n")
 
     if len(sys.argv) > 1:
         # explicit path(s) passed on the command line
