@@ -11,12 +11,19 @@
     {{!-- Base Meta --}}
     <title>{{meta_title}}</title>
     <meta name="HandheldFriendly" content="True" >
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="apple-mobile-web-app-capable" content="yes" >
-    
+
     {{!-- This tag outputs SEO meta + structured data and Code injections in Site Header--}}
     {{ghost_head}}
-   
+
+    {{!-- og:image/twitter:image alt text, ghost_head doesn't emit these --}}
+    {{#is "post, page"}}
+    {{#if feature_image_alt}}
+    <meta property="og:image:alt" content="{{feature_image_alt}}">
+    <meta name="twitter:image:alt" content="{{feature_image_alt}}">
+    {{/if}}
+    {{/is}}
 
 
     {{!-- Fizzy theme - main css --}}
