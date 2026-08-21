@@ -1,0 +1,119 @@
+{
+  "name": "Ghost -> IndexNow",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "ghost-indexnow",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "id": "1a1a1a1a-0000-4000-8000-000000000001",
+      "name": "Ghost Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [240, 300],
+      "webhookId": "ghost-indexnow"
+    },
+    {
+      "parameters": {
+        "mode": "manual",
+        "assignments": {
+          "assignments": [
+            {
+              "id": "b1b1b1b1-0000-4000-8000-000000000001",
+              "name": "url",
+              "value": "={{ $json.body.post?.current?.url || $json.body.page?.current?.url }}",
+              "type": "string"
+            },
+            {
+              "id": "b1b1b1b1-0000-4000-8000-000000000002",
+              "name": "status",
+              "value": "={{ $json.body.post?.current?.status || $json.body.page?.current?.status }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "1a1a1a1a-0000-4000-8000-000000000002",
+      "name": "Extract URL + Status",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [460, 300]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "c1c1c1c1-0000-4000-8000-000000000001",
+              "leftValue": "={{ $json.status }}",
+              "rightValue": "published",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "1a1a1a1a-0000-4000-8000-000000000003",
+      "name": "Is Published?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [680, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.indexnow.org/IndexNow",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ host: \"magnushelander.se\", key: \"1d7dc1955732453605b0b399f87cfb64\", keyLocation: \"https://magnushelander.se/1d7dc1955732453605b0b399f87cfb64.txt\", urlList: [ $json.url ] }) }}",
+        "options": {}
+      },
+      "id": "1a1a1a1a-0000-4000-8000-000000000004",
+      "name": "Submit to IndexNow",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [900, 200]
+    }
+  ],
+  "connections": {
+    "Ghost Webhook": {
+      "main": [
+        [
+          { "node": "Extract URL + Status", "type": "main", "index": 0 }
+        ]
+      ]
+    },
+    "Extract URL + Status": {
+      "main": [
+        [
+          { "node": "Is Published?", "type": "main", "index": 0 }
+        ]
+      ]
+    },
+    "Is Published?": {
+      "main": [
+        [
+          { "node": "Submit to IndexNow", "type": "main", "index": 0 }
+        ],
+        []
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}
