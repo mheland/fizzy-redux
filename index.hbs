@@ -6,9 +6,8 @@ into the {body} of the default.hbs template --}}
 
 {{!-- main --}}
 <main class="section">
-    <div class="columns">
-        <div class="column is-hidden-touch is-1-desktop is-1-widescreen is-2-fullhd"></div>
-        <div class="column is-12-tablet is-10-desktop is-10-widescreen is-8-fullhd">
+    <div class="columns is-centered">
+        <div class="column listing-column is-12-tablet is-10-desktop is-10-widescreen is-8-fullhd">
             {{#foreach posts}}
             
                 {{!-- exclude #noindex --}}
@@ -27,7 +26,6 @@ into the {body} of the default.hbs template --}}
                 {{t "There is no post yet."}}
             {{/foreach}}
         </div>
-        <div class="column is-hidden-touch"></div>
     </div>
 </main>
 

@@ -10,3 +10,8 @@
     --bg-color-light: #fff3f3;
     --shadow: rgba(238,95,91,0.25);
   }
+
+/* listing pages (home/index): cap post list width on desktop */
+.listing-column {
+    max-width: 1800px;
+}
