@@ -21,8 +21,8 @@
    .site-spacer : the empty left column. Keeps its Bulma width (2/12 on
                   fullhd) until the cap kicks in, then grows to half the
                   leftover space so the content stays centered. Sized from the
-                  container, not by flex-grow, because the right column on the
-                  TOC template is position:fixed and takes no space.
+                  container, not by flex-grow, so it doesn't depend on what the
+                  right-hand column contains.
    Below the cap this is identical to the original 1/10/1 and 2/8/2 grid. */
 .columns > .column.site-column {
     max-width: 1800px;
