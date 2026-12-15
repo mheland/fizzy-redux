@@ -13,7 +13,7 @@ into the {body} of the default.hbs template --}}
 {{#get "posts" include="tags,authors" limit=@config.posts_per_page order="published_at desc"}}
 <main class="section pt-0">
     <div class="columns is-centered">
-        <div class="column listing-column is-12-tablet is-10-desktop is-10-widescreen is-8-fullhd">
+        <div class="column site-column is-12-tablet is-10-desktop is-10-widescreen is-8-fullhd">
                 {{#foreach posts}}
                     {{!-- post_item: for index & home cards --}}
                     {{> list_card}}

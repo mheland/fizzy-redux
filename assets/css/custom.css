@@ -1,6 +1,10 @@
 /* ===== Customize Styles ===== */
 
-/* global */
+/* global
+   NOTE: these variables were never applied: the old per-file build stripped
+   this :root block, so the var() references in main.css resolve to nothing.
+   Left disabled so the bundle keeps the site looking exactly as before.
+   Re-enable deliberately if you want the theme colours back.
 :root {
     --main-color: #fb3b3b;
     --secondary-color:#4472e4;
@@ -10,8 +14,19 @@
     --bg-color-light: #fff3f3;
     --shadow: rgba(238,95,91,0.25);
   }
+*/
 
-/* listing pages (home/index): cap post list width on desktop */
-.listing-column {
+/* ===== Site width =====
+   .site-column : the main content column on every page, capped at 1800px.
+   .site-spacer : the empty left column; on desktop it shares the leftover
+                  space equally with the right column so content stays centered.
+   Below the cap this is identical to the original 1/10/1 and 2/8/2 grid. */
+.columns > .column.site-column {
     max-width: 1800px;
+}
+@media screen and (min-width: 1024px) {
+    .columns > .column.site-spacer {
+        flex: 1 1 0;
+        width: auto;
+    }
 }

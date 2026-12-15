@@ -26,22 +26,13 @@
     {{/is}}
 
 
-    {{!-- Fizzy theme - main css --}}
-    <link rel="stylesheet" type="text/css" href="{{asset 'built/main.css'}}" >
-    <link rel="stylesheet" type="text/css" href="{{asset 'built/custom.css'}}" >
-    <link rel="stylesheet" type="text/css" href="{{asset 'built/class.css'}}" >    
-    <link rel="stylesheet" type="text/css" href="{{asset 'built/iconfont.css'}}" >    
+    {{!-- All theme CSS in one bundle: assets/css/screen.css -> built/screen.css --}}
+    <link rel="stylesheet" type="text/css" href="{{asset 'built/screen.css'}}" >
     
 
     {{!-- Google Fonts from Bunny --}}
     <link href="https://fonts.bunny.net/css?family=montserrat:400,600,700" rel="stylesheet" >
     
-    {{!-- Prismjs: css--}}
-    <link rel="stylesheet" type="text/css" href="{{asset "built/prism.css"}}" >
-
-    {{!-- Bulma: css--}}
-    <link rel="stylesheet" type="text/css" href="{{asset "built/bulma.min.css"}}" >
-
     {{!-- YouTube light embed: js--}}
     <script type="text/javascript" src="{{asset "built/light-yt.js"}}"></script>
 
@@ -53,10 +44,6 @@
 
     {{!-- Slider on homepage --}}
 
-    {{#is "home"}}
-    <link rel="stylesheet" href="{{asset "built/glide.core.min.css"}}">
-    <link rel="stylesheet" href="{{asset "built/glide.theme.css"}}">
-    {{/is}}
 
 </head>
 
