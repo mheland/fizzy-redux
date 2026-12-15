@@ -18,15 +18,18 @@
 
 /* ===== Site width =====
    .site-column : the main content column on every page, capped at 1800px.
-   .site-spacer : the empty left column; on desktop it shares the leftover
-                  space equally with the right column so content stays centered.
+   .site-spacer : the empty left column. Keeps its Bulma width (2/12 on
+                  fullhd) until the cap kicks in, then grows to half the
+                  leftover space so the content stays centered. Sized from the
+                  container, not by flex-grow, because the right column on the
+                  TOC template is position:fixed and takes no space.
    Below the cap this is identical to the original 1/10/1 and 2/8/2 grid. */
 .columns > .column.site-column {
     max-width: 1800px;
 }
-@media screen and (min-width: 1024px) {
+@media screen and (min-width: 1408px) {
     .columns > .column.site-spacer {
-        flex: 1 1 0;
-        width: auto;
+        flex: none;
+        width: max(16.66667%, calc((100% - 1800px) / 2));
     }
 }
