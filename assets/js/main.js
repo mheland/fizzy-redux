@@ -78,7 +78,7 @@ $("#search-btn").click(function(event) {
     // $("#search-input").val("");
     $("#search-form").fadeIn();
     $("#search-btn").hide();
-    $('#search-input').focus();
+    $('#search-bar').focus();
     $("#search-results").show();
     event.stopPropagation();
 });

@@ -20,10 +20,12 @@
 
     {{!-- og:image/twitter:image alt text, ghost_head doesn't emit these --}}
     {{#is "post, page"}}
+    {{#post}}
     {{#if feature_image_alt}}
     <meta property="og:image:alt" content="{{feature_image_alt}}">
     <meta name="twitter:image:alt" content="{{feature_image_alt}}">
     {{/if}}
+    {{/post}}
     {{/is}}
 
 
@@ -63,16 +65,19 @@
     <script src="https://cdn.jsdelivr.net/npm/@tryghost/content-api@1.11.4/umd/content-api.min.js"></script>
     <script src="{{asset 'built/searchinghost.min.js'}}"></script>
 
+    {{!-- Search requires a Ghost Code Injection defining search_key with the Content API key --}}
     <script>
-        var searchinGhost = new SearchinGhost({
-            key: search_key,
-            postsFields: ['title', 'url', 'published_at'],
-            postsFormats: ['plaintext'],
-            indexedFields: ['title', 'excerpt'],
-            template: function(post) {
-                return `<a href="${post.url}">${post.title}<br><div id="search-results-date" class="is-uppercase is-size-7">${post.published_at}</div></a>`
-            }
-        });
+        if (typeof search_key !== 'undefined' && search_key) {
+            var searchinGhost = new SearchinGhost({
+                key: search_key,
+                postsFields: ['title', 'url', 'published_at'],
+                postsFormats: ['plaintext'],
+                indexedFields: ['title', 'excerpt'],
+                template: function(post) {
+                    return `<a href="${post.url}">${post.title}<br><div id="search-results-date" class="is-uppercase is-size-7">${post.published_at}</div></a>`
+                }
+            });
+        }
     </script>
 
 

@@ -21,7 +21,7 @@
                         <h1 class="title is-2 is-size-4-mobile is-montserrat">{{title}}</h1>
 
                         {{!-- tags --}}
-                        {{#tag}}
+                        {{#has tag="count:>0"}}
                         <div class="buttons tags has-text-weight-semibold">
                             <span class="button is-static is-size-7-mobile">
                                 {{#has tag="count:1"}}<i class="iconfont icon-tag"></i>{{/has}}
@@ -30,7 +30,7 @@
                             <a href="{{url}}" class="button is-light is-size-7-mobile has-text-weight-semibold">{{name}}</a>
                             {{/foreach}}
                         </div>
-                        {{/tag}}
+                        {{/has}}
 
                         {{!-- content --}}
                         <div class="content post-content is-size-6-mobile is-georgia">{{content}}</div>

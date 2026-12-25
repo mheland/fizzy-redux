@@ -26,7 +26,9 @@ data-i18n_dislike="Nah, it needs work." data-i18n_after_like="Thank you" data-i1
             if (entry.isIntersecting) {
             const pname = document.title.slice(0, 30);
             console.log('Log and unobserve ' + pname);
-            plausible('PageRead', {props: {page: pname }});
+            if (typeof umami !== 'undefined' && typeof umami.track === 'function') {
+                umami.track('PageRead', {page: pname });
+            }
             observer.unobserve(entry.target);
             }
         });
